@@ -22,6 +22,19 @@
   <ItemGroup>
     <Reference Include="System.Runtime.Remoting" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update="Content\Included\Neo\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="Content\Included\Neo\Chapter3\3_HeroScarf\character.yaml">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Content\Included\Neo\Chapter3\" />
+    <Folder Include="Content\Included\Neo\Chapter4\" />
+    <Folder Include="Content\Included\Neo\Chapter5\" />
+  </ItemGroup>
   <Target Name="RestoreDotnetTools" BeforeTargets="Restore">
     <Message Text="Restoring dotnet tools" Importance="High" />
     <Exec Command="dotnet tool restore" />

@@ -14,11 +14,13 @@ namespace Desktoptale.Characters
         private SpriteCache spriteCache;
         private GraphicsDevice graphicsDevice;
         private IDeserializer deserializer;
+        private readonly bool flagAsIncluded;
 
-        public ExternalCharacterFactory(string rootPath, GraphicsDevice graphicsDevice)
+        public ExternalCharacterFactory(string rootPath, GraphicsDevice graphicsDevice, bool flagAsIncluded)
         {
             this.rootPath = Path.GetFullPath(rootPath);
             this.graphicsDevice = graphicsDevice;
+            this.flagAsIncluded = flagAsIncluded;
             spriteCache = new SpriteCache(this.graphicsDevice);
 
             deserializer = new DeserializerBuilder()
@@ -139,7 +141,7 @@ namespace Desktoptale.Characters
             }
             else
             {
-                characterType.BuiltIn = false;
+                characterType.BuiltIn = flagAsIncluded;
             }
             
             registry.Add(characterType, externalCharacterDefinition.Override.GetValueOrDefault(false));

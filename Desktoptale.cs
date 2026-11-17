@@ -19,6 +19,7 @@ namespace Desktoptale
     {
         public static string ApplicationPath { get; private set; }
         public static string CustomCharacterPath { get; private set; }
+        public static string IncludedNeoCharacterPath { get; private set; }
 
         private Settings settings;
         private IRegistry<CharacterType, string> characterRegistry { get; }
@@ -55,6 +56,7 @@ namespace Desktoptale
         {
             ApplicationPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             CustomCharacterPath = Path.Combine(ApplicationPath, "Content/Custom/");
+            IncludedNeoCharacterPath = Path.Combine(ApplicationPath, "Content/Included/Neo/");
             
             this.settings = settings;
             
@@ -219,7 +221,10 @@ namespace Desktoptale
 
         protected override void LoadContent()
         {
-            ExternalCharacterFactory externalCharacterFactory = new ExternalCharacterFactory(CustomCharacterPath, graphics.GraphicsDevice);
+            ExternalCharacterFactory includedNeoCharacterFactory = new ExternalCharacterFactory(IncludedNeoCharacterPath, graphics.GraphicsDevice, true);
+            includedNeoCharacterFactory.AddAllToRegistry(characterRegistry);
+            
+            ExternalCharacterFactory externalCharacterFactory = new ExternalCharacterFactory(CustomCharacterPath, graphics.GraphicsDevice, false);
             externalCharacterFactory.AddAllToRegistry(characterRegistry);
             
             if(settings.PrintRegistryKeys) PrintRegistryKeys();
