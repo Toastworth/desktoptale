@@ -56,7 +56,7 @@ namespace Desktoptale
         {
             ApplicationPath = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
             CustomCharacterPath = Path.Combine(ApplicationPath, "Content/Custom/");
-            IncludedNeoCharacterPath = Path.Combine(ApplicationPath, "Content/Included/Neo/");
+            IncludedNeoCharacterPath = Path.Combine(ApplicationPath, "Content/Included/Unified/");
             
             this.settings = settings;
             

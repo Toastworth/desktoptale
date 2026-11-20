@@ -1,0 +1,46 @@
+Name: HERO_AXE
+Category: Deltarune
+WalkSpeed: 90
+RunSpeed: 180
+Idle:
+  Up:
+    Sprite: Walk_Up.png
+    FrameRate: 0
+    FrameCount: 2
+    StartFrame: 0
+  Down:
+    Sprite: Walk_Down.png
+    FrameRate: 0
+    FrameCount: 2
+    StartFrame: 0
+  Left:
+    Sprite: Walk_Left.png
+    FrameRate: 0
+    FrameCount: 2
+    StartFrame: 0
+  Right:
+    Sprite: Walk_Right.png
+    FrameRate: 0
+    FrameCount: 2
+    StartFrame: 0
+Walk:
+  Up:
+    Sprite: Walk_Up.png
+    FrameRate: 5
+    FrameCount: 2
+    StartFrame: 1
+  Down:
+    Sprite: Walk_Down.png
+    FrameRate: 5
+    FrameCount: 2
+    StartFrame: 1
+  Left:
+    Sprite: Walk_Left.png
+    FrameRate: 5
+    FrameCount: 2
+    StartFrame: 1
+  Right:
+    Sprite: Walk_Right.png
+    FrameRate: 5
+    FrameCount: 2
+    StartFrame: 1
