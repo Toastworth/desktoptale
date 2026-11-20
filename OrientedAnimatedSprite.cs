@@ -8,14 +8,14 @@ namespace Desktoptale
     {
         public Orientation Orientation
         {
-            get => _orientation;
+            get => orientation;
             set
-        {
-            if(_orientation == value) return;
-            
-            UpdateOrientation(_orientation, value);
-            _orientation = value;
-        }
+            {
+                if(orientation == value) return;
+                
+                UpdateOrientation(orientation, value);
+                orientation = value;
+            }
         }
 
         public bool KeepProgressOnDirectionChange { get; set; } = false;
@@ -75,7 +75,7 @@ namespace Desktoptale
         public Point FrameSize => SpriteForOrientation(Orientation).FrameSize;
         
         private AnimatedSprite upSprite, downSprite, leftSprite, rightSprite;
-        private Orientation _orientation;
+        private Orientation orientation;
         private bool flipRightSprite;
 
         public OrientedAnimatedSprite(Texture2D upSpritesheet, int upFrameCount, Texture2D downSpritesheet, int downFrameCount, Texture2D leftSpritesheet, int leftFrameCount, Texture2D rightSpritesheet, int rightFrameCount)
@@ -160,7 +160,7 @@ namespace Desktoptale
             SpriteEffects effects, 
             float layerDepth)
         {
-            if (flipRightSprite && _orientation == Orientation.Right) effects |= SpriteEffects.FlipHorizontally;
+            if (flipRightSprite && orientation == Orientation.Right) effects ^= SpriteEffects.FlipHorizontally;
             SpriteForOrientation(Orientation).Draw(spriteBatch, position, color, rotation, origin, scale, effects, layerDepth);
         }
 

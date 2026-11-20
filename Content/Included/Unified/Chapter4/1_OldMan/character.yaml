@@ -2,6 +2,7 @@ Name: Old Man
 Category: Deltarune
 WalkSpeed: 90
 RunSpeed: 180
+"_Internal_MirrorUpDownSpritesBasedOnPreviousHorizontalOrientation": true
 Idle:
   Up:
     Sprite: Walk_Up.png
@@ -18,11 +19,6 @@ Idle:
     FrameRate: 0
     FrameCount: 4
     StartFrame: 0
-  Right:
-    Sprite: Walk_Right.png
-    FrameRate: 0
-    FrameCount: 4
-    StartFrame: 0
 Walk:
   Up:
     Sprite: Walk_Up.png
@@ -36,11 +32,6 @@ Walk:
     StartFrame: 1
   Left:
     Sprite: Walk_Left.png
-    FrameRate: 5
-    FrameCount: 4
-    StartFrame: 1
-  Right:
-    Sprite: Walk_Right.png
     FrameRate: 5
     FrameCount: 4
     StartFrame: 1

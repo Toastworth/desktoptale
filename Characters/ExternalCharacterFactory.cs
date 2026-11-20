@@ -110,6 +110,9 @@ namespace Desktoptale.Characters
                 {
                     SetupState((s) => externalCharacter.SpawnSprite = s, externalCharacterDefinition.Spawn, basePath);
                 }
+
+                externalCharacter.MirrorUpDownSpritesBasedOnPreviousHorizontalVelocity = externalCharacterDefinition
+                    ._Internal_MirrorUpDownSpritesBasedOnPreviousHorizontalOrientation ?? false;
                 
                 return externalCharacter;
             });

@@ -82,6 +82,10 @@ namespace Desktoptale.Characters
         
         public bool IsVisible { get; set; } = true;
         
+        // This assumes the up sprite is facing right and the down sprite is facing left
+        // A stupid hack to make the Old Man look less jarring
+        public bool MirrorUpDownSpritesBasedOnPreviousHorizontalVelocity = false;
+        
         protected virtual IState<Character> InitialState => SpawnSprite != null ? SpawnState : IdleState;
         
         protected MonitorManager MonitorManager;
@@ -98,6 +102,7 @@ namespace Desktoptale.Characters
         private bool dragging;
         private TimeSpan dragStateTransitionTime = TimeSpan.MinValue;
         private Vector2 previousPosition;
+        private float lastNonZeroHorizontalVelocityForSpriteMirroringHack = -1;
         private bool firstFrame = true;
         private Point maxFrameSize;
         private float depthOffset;
@@ -214,6 +219,14 @@ namespace Desktoptale.Characters
             {
                 UpdateOrientation();
             }
+
+            if (MirrorUpDownSpritesBasedOnPreviousHorizontalVelocity)
+            {
+                if (Math.Abs(Velocity.X) > float.Epsilon)
+                {
+                    lastNonZeroHorizontalVelocityForSpriteMirroringHack = Velocity.X;
+                }
+            }
             
             if (CurrentSprite is OrientedAnimatedSprite sprite)
             {
@@ -264,7 +277,15 @@ namespace Desktoptale.Characters
             if (IsVisible)
             {
                 Vector2 origin = new Vector2(CurrentSprite.FrameSize.X / 2, CurrentSprite.FrameSize.Y);
-                CurrentSprite.Draw(spriteBatch, Position, Color.White, 0, origin, Scale, SpriteEffects.None, Depth);
+
+                SpriteEffects effects = SpriteEffects.None;
+                if (MirrorUpDownSpritesBasedOnPreviousHorizontalVelocity)
+                {
+                    if (Orientation == Orientation.Up && lastNonZeroHorizontalVelocityForSpriteMirroringHack < -float.Epsilon) effects ^= SpriteEffects.FlipHorizontally;
+                    if (Orientation == Orientation.Down && lastNonZeroHorizontalVelocityForSpriteMirroringHack > -float.Epsilon) effects ^= SpriteEffects.FlipHorizontally;
+                }
+                
+                CurrentSprite.Draw(spriteBatch, Position, Color.White, 0, origin, Scale, effects, Depth);
             }
         }
 

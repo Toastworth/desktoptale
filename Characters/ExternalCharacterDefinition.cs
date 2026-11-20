@@ -1,4 +1,6 @@
-﻿namespace Desktoptale.Characters
+﻿using YamlDotNet.Serialization;
+
+namespace Desktoptale.Characters
 {
     public class ExternalCharacterDefinition
     {
@@ -9,6 +11,8 @@
         public float? WalkSpeed { get; set; }
         public float? RunSpeed { get; set; }
         public bool? Teleport { get; set; }
+        [YamlMember(Alias = "_Internal_MirrorUpDownSpritesBasedOnPreviousHorizontalOrientation", ApplyNamingConventions = false)]
+        public bool? _Internal_MirrorUpDownSpritesBasedOnPreviousHorizontalOrientation { get; set; }
         public ExternalCharacterStateDefinition Idle { get; set; }
         public ExternalCharacterStateDefinition Walk { get; set; }
         public ExternalCharacterStateDefinition Run { get; set; }
