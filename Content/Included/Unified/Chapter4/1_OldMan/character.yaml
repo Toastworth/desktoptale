@@ -1,6 +1,6 @@
 Name: Old Man
 Category: Deltarune
-WalkSpeed: 90
+WalkSpeed: 45
 RunSpeed: 180
 "_Internal_MirrorUpDownSpritesBasedOnPreviousHorizontalOrientation": true
 Idle:
