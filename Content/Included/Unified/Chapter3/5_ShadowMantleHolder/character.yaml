@@ -1,0 +1,52 @@
+﻿Name: Shadow Mantle Holder
+Category: Deltarune
+WalkSpeed: 90
+RunSpeed: 180
+Idle:
+  Up:
+    Sprite: Down.png
+    FrameRate: 10
+    FrameCount: 6
+    StartFrame: 0
+  Down:
+    Sprite: Down.png
+    FrameRate: 10
+    FrameCount: 6
+    StartFrame: 0
+  Left:
+    Sprite: Left.png
+    FrameRate: 10
+    FrameCount: 3
+    StartFrame: 0
+  Right:
+    Sprite: Right.png
+    FrameRate: 10
+    FrameCount: 3
+    StartFrame: 0
+Walk:
+  Up:
+    Sprite: Down.png
+    FrameRate: 10
+    FrameCount: 6
+    StartFrame: 0
+  Down:
+    Sprite: Down.png
+    FrameRate: 10
+    FrameCount: 6
+    StartFrame: 0
+  Left:
+    Sprite: Left.png
+    FrameRate: 10
+    FrameCount: 3
+    StartFrame: 0
+  Right:
+    Sprite: Right.png
+    FrameRate: 10
+    FrameCount: 3
+    StartFrame: 0
+Action:
+  Down:
+    Sprite: Action.png
+    FrameRate: 20
+    FrameCount: 3
+    StartFrame: 0
