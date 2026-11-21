@@ -9,6 +9,7 @@ using System.Text;
 using System.Windows.Forms;
 using Microsoft.Win32;
 using Microsoft.Xna.Framework;
+using Color = System.Drawing.Color;
 
 namespace Desktoptale
 {
@@ -264,6 +265,7 @@ namespace Desktoptale
         
         public static void PrepareWindow(GameWindow window)
         {
+            Control.FromHandle(window.Handle).BackColor = Color.Black;
             window.IsBorderless = true;
             
             SetLastError(0);

@@ -12,6 +12,8 @@ using Desktoptale.Registry;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Color = Microsoft.Xna.Framework.Color;
+using Point = Microsoft.Xna.Framework.Point;
+using Rectangle = Microsoft.Xna.Framework.Rectangle;
 
 namespace Desktoptale
 {
@@ -41,7 +43,7 @@ namespace Desktoptale
         
         private const int WINDOW_STATE_UPDATE_INTERVAL = 20;
         private int windowStateUpdateCounter = 0;
-        private bool firstFrame = true;
+        private int windowsFormWhiteFlashMitigationFrameCounter = 0;
         private WindowInfo containingWindow;
         private Point defaultCharacterStartPosition;
         private Random rng = new Random();
@@ -64,7 +66,9 @@ namespace Desktoptale
             {
                 HardwareModeSwitch = false,
                 IsFullScreen = false,
-                GraphicsProfile = GraphicsProfile.HiDef
+                GraphicsProfile = GraphicsProfile.HiDef,
+                PreferredBackBufferWidth = 0,
+                PreferredBackBufferHeight = 0,
             };
             Window.Title = ProgramInfo.NAME;
             
@@ -84,6 +88,11 @@ namespace Desktoptale
         protected override void Initialize()
         {
             base.Initialize();
+            
+            defaultCharacterStartPosition = monitorManager.ToMonoGameCoordinates(Window.ClientBounds.Center.ToVector2()).ToPoint();
+            
+            // Move the window waaaaaay off screen to work around the default Winforms background color flashing
+            Window.Position = monitorManager.BoundingRectangle.Size;
 
             MessageBus.Subscribe<OtherInstanceStartedMessage>(OnOtherInstanceStartedMessage);
             MessageBus.Subscribe<AddCharacterMessage>(OnAddCharacterMessage);
@@ -99,12 +108,7 @@ namespace Desktoptale
             physics = new Physics(inputManager);
             spriteBatch = new SpriteBatch(GraphicsDevice);
             interactionManager = new InteractionManager(monitorManager, Window, inputManager);
-            
             characters = new HashSet<ICharacter>();
-            
-            defaultCharacterStartPosition = monitorManager.ToMonoGameCoordinates(Window.ClientBounds.Center.ToVector2()).ToPoint();
-            UpdateWindow();
-            
             AddCharacterFromSettings(settings);
             
             globalSettingsManager = new GlobalSettingsManager(globalSettingsFilePath);
@@ -238,16 +242,24 @@ namespace Desktoptale
         protected override void Update(GameTime gameTime)
         {
             if (globalPause) return;
-            
-            if (firstFrame)
+
+            // Give Windows a few frames to stop showing the default WinForms background color before moving the window on screen
+            if (windowsFormWhiteFlashMitigationFrameCounter == 0)
             {
                 WindowsUtils.PrepareWindow(Window);
                 WindowsUtils.MakeTopmostWindow(Window);
-                UpdateWindow();
+            }
             
-                firstFrame = false;
+            if (windowsFormWhiteFlashMitigationFrameCounter == 5)
+            {
+                UpdateWindow();
             }
 
+            if (windowsFormWhiteFlashMitigationFrameCounter < 5)
+            {
+                windowsFormWhiteFlashMitigationFrameCounter++;
+            }
+            
             while (!UpdateTaskQueue.IsEmpty)
             {
                 Action action = null;
