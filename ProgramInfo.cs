@@ -9,9 +9,9 @@
         public const string DISCLAIMER = "UNDERTALE and DELTARUNE created by Toby Fox\nUndertale Yellow created by Team UTY\nNot affiliated with or endorsed by Toby Fox or Team UTY";
         
         public const string CREDITS = @"Additional Credits:
-@sdvlex, @RedCactusSound, @Comfnani, @TsukiMoonss - Testing
-@yigarjpg - Custom Starlo running animation
-@Inky_125 - Custom Chujin/Froggit sprites
+sdvlex, RedCactusSound, Comfnani, TsukiMoonss - Testing
+yigarjpg - Custom Starlo running animation
+Inky_125 - Custom Chujin/Froggit sprites
 UnderFail - Custom Chara sprites
 FanFictionGamer - Custom Asriel sprites
 ";
