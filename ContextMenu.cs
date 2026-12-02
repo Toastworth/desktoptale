@@ -24,6 +24,7 @@ namespace Desktoptale
         private IntPtr distractionWindowHwnd;
         
         private static readonly string[] distractionLevelNames = new[] { "Off", "Low", "Medium", "High", "Very High", "Extreme" };
+        private static readonly int[] frameRatePresets = { 30, 60, 72, 120, 144, 240 };
 
         public ContextMenu(InputManager inputManager, IRegistry<CharacterType, string> characterRegistry, GlobalSettings globalSettings, PartyManager partyManager)
         {
@@ -202,6 +203,10 @@ namespace Desktoptale
         
         private void SetupGlobalSettingsItems(ToolStripMenuItem settingsItem, ICharacter target)
         {
+            ToolStripMenuItem targetFrameRateItem = new ToolStripMenuItem("Frame Rate");
+            SetupTargetFrameRateItems(targetFrameRateItem);
+            settingsItem.DropDownItems.Add(targetFrameRateItem);
+            
             ToolStripMenuItem clickThroughItem = new ToolStripMenuItem("Make Click-Through", null, (o, e) => { MessageBus.Send(new ClickThroughChangeRequestedMessage() { Enabled = !globalSettings.ClickThroughMode }); });
             clickThroughItem.Checked = globalSettings.ClickThroughMode;
             settingsItem.DropDownItems.Add(clickThroughItem);
@@ -219,6 +224,16 @@ namespace Desktoptale
             
             ToolStripMenuItem associatePresetItem = new ToolStripMenuItem("Associate Preset Files", null, (o, e) => { MessageBus.Send(new SetPresetFileAssociationRequestedMessage()); });
             settingsItem.DropDownItems.Add(associatePresetItem);
+        }
+
+        private void SetupTargetFrameRateItems(ToolStripMenuItem targetFrameRateItem)
+        {
+            foreach (int frameRatePreset in frameRatePresets)
+            {
+                ToolStripMenuItem scaleSelectItem = new ToolStripMenuItem($"{frameRatePreset} FPS", null, (o, e) => MessageBus.Send(new SetTargetFrameRateMessage() { TargetFrameRate =  frameRatePreset }));
+                scaleSelectItem.Checked = globalSettings.TargetFramerate == frameRatePreset;
+                targetFrameRateItem.DropDownItems.Add(scaleSelectItem);
+            }
         }
 
         private void SetupSwitchCharacterItems(ToolStripMenuItem characterItem, ICharacter target)

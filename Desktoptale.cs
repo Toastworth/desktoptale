@@ -69,6 +69,7 @@ namespace Desktoptale
                 GraphicsProfile = GraphicsProfile.HiDef,
                 PreferredBackBufferWidth = 0,
                 PreferredBackBufferHeight = 0,
+                SynchronizeWithVerticalRetrace = true
             };
             Window.Title = ProgramInfo.NAME;
             
@@ -80,7 +81,7 @@ namespace Desktoptale
             windowTracker = new WindowTracker(monitorManager);
             
             IsFixedTimeStep = true;
-            TargetElapsedTime = TimeSpan.FromSeconds(1d/60d);
+            TargetElapsedTime = TimeSpan.FromSeconds(1d/500d);
             
             UpdateTaskQueue = new ConcurrentQueue<Action>();
         }
@@ -101,6 +102,7 @@ namespace Desktoptale
             MessageBus.Subscribe<DisplaySettingsChangedMessage>(OnDisplaySettingsChangedMessage);
             MessageBus.Subscribe<AddCharacterRequestedMessage>(OnAddCharacterRequestedMessage);
             MessageBus.Subscribe<GlobalPauseMessage>(OnGlobalPauseMessage);
+            MessageBus.Subscribe<SetTargetFrameRateMessage>(OnSetTargetFrameRateMessage);
             
             inputManager = new InputManager(monitorManager);
             partyManager = new PartyManager();
@@ -435,6 +437,14 @@ namespace Desktoptale
             
             MessageBus.Send(new CharacterChangeSuccessMessage { Character = message.Character });
             MessageBus.Send(new FocusCharacterMessage() {Character = newCharacter });
+        }
+
+        private void OnSetTargetFrameRateMessage(SetTargetFrameRateMessage message)
+        {
+            if (message.TargetFrameRate > 0)
+            {
+                TargetElapsedTime = TimeSpan.FromSeconds(1d / message.TargetFrameRate);
+            }
         }
         
         private void PrintRegistryKeys()

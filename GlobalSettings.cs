@@ -7,5 +7,6 @@
         public int DistractionLevel { get; set; } = 0;
         public int DistractionScale { get; set; } = 2;
         public string DistractionWindow { get; set; }
+        public int TargetFramerate { get; set; } = 60;
     }
 }

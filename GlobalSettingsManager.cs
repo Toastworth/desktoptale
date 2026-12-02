@@ -36,6 +36,7 @@ namespace Desktoptale
             MessageBus.Subscribe<SetDistractionLevelMessage>(OnSetDistractionLevelMessage);
             MessageBus.Subscribe<SetDistractionScaleMessage>(OnSetDistractionScaleMessage);
             MessageBus.Subscribe<SetDistractionTrackedWindowMessage>(OnSetDistractionTrackedWindowMessage);
+            MessageBus.Subscribe<SetTargetFrameRateMessage>(OnSetTargetFrameRateMessage);
         }
 
         public bool DoesGlobalSettingsFileExist()
@@ -51,6 +52,7 @@ namespace Desktoptale
             MessageBus.Send(new InteractionButtonChangedMessage() { Enabled = GlobalSettings.EnableInteractionButton });
             MessageBus.Send(new SetDistractionLevelMessage() { Level = GlobalSettings.DistractionLevel });
             MessageBus.Send(new SetDistractionScaleMessage() { Scale = GlobalSettings.DistractionScale });
+            MessageBus.Send(new SetTargetFrameRateMessage() { TargetFrameRate = GlobalSettings.TargetFramerate });
 
             if (!string.IsNullOrWhiteSpace(GlobalSettings.DistractionWindow))
             {
@@ -148,6 +150,12 @@ namespace Desktoptale
         private void OnSetDistractionTrackedWindowMessage(SetDistractionTrackedWindowMessage message)
         {
             GlobalSettings.DistractionWindow = message.Window?.ProcessName ?? null;
+            SaveGlobalSettings();
+        }
+        
+        private void OnSetTargetFrameRateMessage(SetTargetFrameRateMessage message)
+        {
+            GlobalSettings.TargetFramerate = message.TargetFrameRate;
             SaveGlobalSettings();
         }
     }

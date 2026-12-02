@@ -6,10 +6,12 @@ namespace Desktoptale.States.GasterBlaster
 {
     public class BlasterFireState : IState<GasterBlasterDistraction>
     {
+        private const float AccelerationMultiplier = 7f;
+        
         private TimeSpan fireTime;
         private Vector2 velocity;
 
-        private float acceleration = 2f;
+        private float acceleration = 80f;
         private Vector2 movementVector;
 
         public BlasterFireState(TimeSpan fireTime)
@@ -26,10 +28,11 @@ namespace Desktoptale.States.GasterBlaster
 
         public void Update(StateUpdateContext<GasterBlasterDistraction> context)
         {
-            velocity += movementVector * acceleration;
-            context.Target.Position += velocity * (float)context.Time.ElapsedGameTime.TotalSeconds;
-
-            acceleration += acceleration * (acceleration * 0.55f) * (float)context.Time.ElapsedGameTime.TotalSeconds;
+            float deltaTime = (float)context.Time.ElapsedGameTime.TotalSeconds;
+            
+            velocity += movementVector * acceleration * deltaTime;
+            context.Target.Position += velocity * deltaTime;
+            acceleration += acceleration * AccelerationMultiplier * deltaTime;
             
             float progress = MathUtilities.Clamp(context.StateTime.Ticks / (float)fireTime.Ticks, 0, 1);
             float beamLevel = GetBeamLevelAtTime(progress);

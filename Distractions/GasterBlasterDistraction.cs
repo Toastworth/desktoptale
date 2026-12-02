@@ -50,7 +50,7 @@ namespace Desktoptale.Distractions
         
         public void Initialize()
         {
-            fireState = new BlasterFireState(TimeSpan.FromSeconds(1f));
+            fireState = new BlasterFireState(TimeSpan.FromSeconds(0.75f));
             fireWaitState = new BlasterWaitState(fireState, TimeSpan.FromSeconds(0.8f));
             appearState = new BlasterAppearState(fireWaitState, Rotation, TimeSpan.FromSeconds(0.25f), 100f * Scale.Y);
             initialWaitState = new BlasterWaitState(appearState, initialDelay);
