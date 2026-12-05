@@ -106,7 +106,7 @@ namespace Desktoptale.Characters
         private bool firstFrame = true;
         private Point maxFrameSize;
         private float depthOffset;
-        
+
         private Subscription scaleChangeRequestedSubscription;
         private Subscription idleMovementChangeRequestedSubscription;
         private Subscription unfocusedMovementChangedSubscription;
@@ -233,7 +233,7 @@ namespace Desktoptale.Characters
                 sprite.Orientation = Orientation;
             }
 
-            Position += new Vector2((int)Math.Round(Velocity.X), (int)Math.Round(Velocity.Y));
+            Position += Velocity;
             
             if (enableDragging)
             {
@@ -284,8 +284,9 @@ namespace Desktoptale.Characters
                     if (Orientation == Orientation.Up && lastNonZeroHorizontalVelocityForSpriteMirroringHack < -float.Epsilon) effects ^= SpriteEffects.FlipHorizontally;
                     if (Orientation == Orientation.Down && lastNonZeroHorizontalVelocityForSpriteMirroringHack > -float.Epsilon) effects ^= SpriteEffects.FlipHorizontally;
                 }
-                
-                CurrentSprite.Draw(spriteBatch, Position, Color.White, 0, origin, Scale, effects, Depth);
+
+                Vector2 roundedPosition = new Vector2((int)Math.Round(Position.X), (int)Math.Round(Position.Y));
+                CurrentSprite.Draw(spriteBatch, roundedPosition, Color.White, 0, origin, Scale, effects, Depth);
             }
         }
 
@@ -500,40 +501,39 @@ namespace Desktoptale.Characters
                 if(previousPosition == Position) return;
                 
                 Vector2 motion = Position - previousPosition;
-                Vector2 previousBoundingRectMin = new Vector2(HitBox.Top, HitBox.Left);
-                Vector2 previousBoundingRectMax = new Vector2(HitBox.Bottom, HitBox.Right);
                 
-                Vector2 topLeft = new Vector2(HitBox.Left, HitBox.Top);
-                Vector2 topRight = new Vector2(HitBox.Right, HitBox.Top);
-                Vector2 bottomLeft = new Vector2(HitBox.Left, HitBox.Bottom);
-                Vector2 bottomRight = new Vector2(HitBox.Right, HitBox.Bottom);
+                float left = Position.X - maxFrameSize.X / 2f;
+                float right = left + maxFrameSize.X;
+                float top = Position.Y - maxFrameSize.Y;
+                float bottom = Position.Y;
+                
+                Vector2 topLeft = new Vector2(left, top);
+                Vector2 topRight = new Vector2(right, top);
+                Vector2 bottomLeft = new Vector2(left, bottom);
+                Vector2 bottomRight = new Vector2(right, bottom);
 
                 Vector2 correctionMotion = Vector2.Zero;
-                AddCorrectionMotion(topLeft, previousBoundingRectMin, previousBoundingRectMax, ref correctionMotion);
-                AddCorrectionMotion(topRight, previousBoundingRectMin, previousBoundingRectMax, ref correctionMotion);
-                AddCorrectionMotion(bottomLeft, previousBoundingRectMin, previousBoundingRectMax, ref correctionMotion);
-                AddCorrectionMotion(bottomRight, previousBoundingRectMin, previousBoundingRectMax, ref correctionMotion);
+                AddCorrectionMotion(topLeft, ref correctionMotion);
+                AddCorrectionMotion(topRight, ref correctionMotion);
+                AddCorrectionMotion(bottomLeft, ref correctionMotion);
+                AddCorrectionMotion(bottomRight, ref correctionMotion);
                 
                 Position = previousPosition + motion + correctionMotion;
             }
         }
 
-        private void AddCorrectionMotion(Vector2 newPosition, Vector2 boundingRectMin, Vector2 boundingRectMax, ref Vector2 correctionMotion)
+        private void AddCorrectionMotion(Vector2 newPosition, ref Vector2 correctionMotion)
         {
-            if ((Math.Abs(correctionMotion.X) > float.Epsilon && Math.Abs(correctionMotion.Y) > float.Epsilon) || ContainsInclusive(boundingRectMin, boundingRectMax, newPosition))
+            if (Math.Abs(correctionMotion.X) > float.Epsilon && Math.Abs(correctionMotion.Y) > float.Epsilon)
             {
                 return;
             }
             
             Vector2 corrected = MonitorManager.GetClosestVisiblePoint(newPosition);
             Vector2 motion = corrected - newPosition;
-            if (Math.Abs(motion.X) > float.Epsilon) correctionMotion.X = motion.X;
-            if (Math.Abs(motion.Y) > float.Epsilon) correctionMotion.Y = motion.Y;
-        }
 
-        private bool ContainsInclusive(Vector2 min, Vector2 max, Vector2 value)
-        {
-            return min.X <= value.X && value.X <= max.X && min.Y <= value.Y && value.Y <= max.Y;
+            if (Math.Abs(motion.X) > float.Epsilon && Math.Abs(motion.X) > Math.Abs(correctionMotion.X)) correctionMotion.X = motion.X;
+            if (Math.Abs(motion.Y) > float.Epsilon && Math.Abs(motion.Y) > Math.Abs(correctionMotion.Y)) correctionMotion.Y = motion.Y;
         }
         
         private Point GetMaximumFrameSize()
