@@ -81,7 +81,7 @@ namespace Desktoptale
             windowTracker = new WindowTracker(monitorManager);
             
             IsFixedTimeStep = true;
-            TargetElapsedTime = TimeSpan.FromSeconds(1d/500d);
+            TargetElapsedTime = TimeSpan.FromTicks(TimeSpan.TicksPerSecond / 60);
             
             UpdateTaskQueue = new ConcurrentQueue<Action>();
         }
@@ -443,7 +443,12 @@ namespace Desktoptale
         {
             if (message.TargetFrameRate > 0)
             {
-                TargetElapsedTime = TimeSpan.FromSeconds(1d / message.TargetFrameRate);
+                IsFixedTimeStep = true; 
+                TargetElapsedTime = TimeSpan.FromTicks(TimeSpan.TicksPerSecond / message.TargetFrameRate);
+            }
+            else
+            {
+                IsFixedTimeStep = false;
             }
         }
         

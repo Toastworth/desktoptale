@@ -228,11 +228,15 @@ namespace Desktoptale
 
         private void SetupTargetFrameRateItems(ToolStripMenuItem targetFrameRateItem)
         {
+            ToolStripMenuItem autoItem = new ToolStripMenuItem("Auto", null, (o, e) => MessageBus.Send(new SetTargetFrameRateMessage() { TargetFrameRate = -1 }));
+            autoItem.Checked = globalSettings.TargetFramerate <= 0;
+            targetFrameRateItem.DropDownItems.Add(autoItem);
+            
             foreach (int frameRatePreset in frameRatePresets)
             {
-                ToolStripMenuItem scaleSelectItem = new ToolStripMenuItem($"{frameRatePreset} FPS", null, (o, e) => MessageBus.Send(new SetTargetFrameRateMessage() { TargetFrameRate =  frameRatePreset }));
-                scaleSelectItem.Checked = globalSettings.TargetFramerate == frameRatePreset;
-                targetFrameRateItem.DropDownItems.Add(scaleSelectItem);
+                ToolStripMenuItem framerateItem = new ToolStripMenuItem($"{frameRatePreset} FPS", null, (o, e) => MessageBus.Send(new SetTargetFrameRateMessage() { TargetFrameRate =  frameRatePreset }));
+                framerateItem.Checked = globalSettings.TargetFramerate == frameRatePreset;
+                targetFrameRateItem.DropDownItems.Add(framerateItem);
             }
         }
 
